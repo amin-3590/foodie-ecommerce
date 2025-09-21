@@ -60,8 +60,8 @@ export default function Header() {
                         </nav>
                     </div>
                 </header>
-                {pathName === '/' && <section className="slider_section">
-                    <div id="customCarousel1" className="carousel slide" data-bs-ride="carousel">
+                {pathName === '/' && <section className="slider_section" data-bs-ride="carousel">
+                    <div id="customCarousel1" className="carousel slide">
                         <div className="carousel-inner">
                             <div className="carousel-item active">
                                 <div className="container">

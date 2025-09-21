@@ -1,6 +1,17 @@
+import About from "@/components/About";
+import Features from "@/components/Features";
+import ProductTab from "@/components/products/ProductTab";
+import { getFetch } from "@/utils/Fetch";
 
-export default function Home() {
+export default async function Home() {
+
+  const productsTab = await getFetch('/products/products-tabs')
+
   return (
-    <h1>amin</h1>
+    <>
+      <Features />
+      <ProductTab tabList={productsTab.tabList} tabPanel={productsTab.tabPanel} />
+      <About />
+    </>
   );
 }

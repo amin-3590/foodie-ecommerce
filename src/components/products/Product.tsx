@@ -1,0 +1,56 @@
+import { getBlurDataUrl, numberFormat } from "@/utils/Helper";
+import Image from "next/image";
+
+interface ProductType {
+    id: number, name: string, price: number, primary_image: string,
+    description: string, is_sale: boolean, sale_price: number, slug: string
+}
+
+export default function Product({ product }: { product: ProductType }) {
+    return (
+        <div className="box">
+            <div>
+                <div className="img-box">
+                    <Image src={product.primary_image}
+                        placeholder="blur"
+                        blurDataURL={getBlurDataUrl()}
+                        width="100"
+                        height="65"
+                        sizes="100vw"
+                        style={{
+                            width: "100%",
+                            height: "auto"
+                        }}
+                        alt="product-image" />
+                </div>
+
+                <div className="detail-box">
+                    <h5 className="text-warning">
+                        {product.name}
+                    </h5>
+                    <p>
+                        {product.description}
+                    </p>
+                    <div className="options">
+                        <h6>
+                            {product.is_sale ? (
+                                <>
+                                    <span className="text-warning">{numberFormat(product.sale_price)}</span>
+                                    <del className="me-2 text-danger">{numberFormat(product.price)}</del>
+                                </>
+                            ) : (
+                                <span className="text-warning">{numberFormat(product.price)}</span>
+                            )}
+                            <span className="text-warning">تومان</span>
+                        </h6>
+
+                        <a href="">
+                            <i className="bi bi-cart-fill text-white fs-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    );
+}

@@ -1317,3 +1317,7 @@ textarea::placeholder {
     left: 16px;
     bottom: 16px;
 }
+
+.form-rtl {
+    direction: rtl !important;
+}

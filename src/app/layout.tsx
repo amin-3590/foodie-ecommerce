@@ -4,6 +4,7 @@ import 'bootstrap/dist/css/bootstrap.rtl.min.css'
 import BootstrapClient from "@/components/library/BootstrapClient";
 import 'bootstrap-icons/font/bootstrap-icons.min.css'
 import Header from "@/components/layout/Header";
+import ToastContainer from '@/components/library/Toastify';
 
 export const metadata: Metadata = {
   title: "foodie",
@@ -18,9 +19,12 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body>
+
         <Header />
         {children}
         <BootstrapClient />
+        <ToastContainer />
+
       </body>
     </html>
   );

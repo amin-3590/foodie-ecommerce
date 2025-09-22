@@ -1,5 +1,6 @@
 import { getBlurDataUrl, numberFormat } from "@/utils/Helper";
 import Image from "next/image";
+import Link from "next/link";
 
 export interface ProductType {
     id: number, name: string, price: number, primary_image: string,
@@ -10,7 +11,7 @@ export default function Product({ product }: { product: ProductType }) {
     return (
         <div className="box">
             <div>
-                <div className="img-box">
+                <Link href={`/product/${product.slug}`} className="img-box">
                     <Image src={product.primary_image}
                         placeholder="blur"
                         blurDataURL={getBlurDataUrl()}
@@ -22,12 +23,14 @@ export default function Product({ product }: { product: ProductType }) {
                             height: "auto"
                         }}
                         alt="product-image" />
-                </div>
+                </Link>
 
                 <div className="detail-box">
-                    <h5 className="text-warning">
-                        {product.name}
-                    </h5>
+                    <Link href={`/product/${product.slug}`}>
+                        <h5 className="text-warning">
+                            {product.name}
+                        </h5>
+                    </Link>
                     <p>
                         {product.description}
                     </p>

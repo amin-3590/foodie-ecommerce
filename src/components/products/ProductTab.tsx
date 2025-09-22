@@ -2,6 +2,7 @@
 
 import { Tab, TabList, TabPanel, Tabs } from "react-tabs";
 import Product from "./Product";
+import Link from "next/link";
 
 interface TabListType {
     tabList: string[];
@@ -46,9 +47,9 @@ export default function ProductTab({ tabList, tabPanel }: TabListType) {
 
                     </div>
                     <div className="btn-box">
-                        <a href="">
+                        <Link href="/menu">
                             مشاهده بیشتر
-                        </a>
+                        </Link>
                     </div>
                 </div>
             </section>

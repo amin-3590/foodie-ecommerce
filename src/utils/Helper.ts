@@ -6,4 +6,8 @@ const numberFormat = (number: number) => {
     return new Intl.NumberFormat('fa-IR').format(number)
 }
 
-export { getBlurDataUrl, numberFormat }
+const salePrecent = (price: number, salePrice: number) => {
+    return Math.round(((price - salePrice) / price) * 100)
+}
+
+export { getBlurDataUrl, numberFormat, salePrecent }

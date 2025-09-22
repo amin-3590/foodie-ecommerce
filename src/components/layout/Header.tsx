@@ -68,7 +68,7 @@ export default function Header() {
                                     <div className="row">
                                         <div className="col-md-7 col-lg-6">
                                             <div className="detail-box">
-                                                <h2 className="mb-3 fw-bold">
+                                                <h2 className="mb-3 fw-bold text-warning">
                                                     لورم ایپسوم متن ساختگی
                                                 </h2>
                                                 <p>
@@ -95,7 +95,7 @@ export default function Header() {
                                     <div className="row">
                                         <div className="col-md-7 col-lg-6">
                                             <div className="detail-box">
-                                                <h2 className="mb-3 fw-bold">
+                                                <h2 className="mb-3 fw-bold text-warning">
                                                     لورم ایپسوم متن ساختگی
                                                 </h2>
                                                 <p>
@@ -122,7 +122,7 @@ export default function Header() {
                                     <div className="row">
                                         <div className="col-md-7 col-lg-6">
                                             <div className="detail-box">
-                                                <h2 className="mb-3 fw-bold">
+                                                <h2 className="mb-3 fw-bold text-warning">
                                                     لورم ایپسوم متن ساختگی
                                                 </h2>
                                                 <p>

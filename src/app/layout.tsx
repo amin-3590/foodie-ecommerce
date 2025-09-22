@@ -6,6 +6,7 @@ import 'bootstrap-icons/font/bootstrap-icons.min.css'
 import Header from "@/components/layout/Header";
 import ToastContainer from '@/components/library/Toastify';
 import Footer from "@/components/layout/Footer";
+import Providers from "@/components/library/ProgressBarProvider";
 
 export const metadata: Metadata = {
   title: "foodie",
@@ -20,14 +21,15 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body>
+        <Providers>
+          <Header />
 
-        <Header />
-        {children}
+          {children}
 
-        <Footer />
-        <BootstrapClient />
-        <ToastContainer />
-
+          <Footer />
+          <BootstrapClient />
+          <ToastContainer />
+        </Providers>
 
       </body>
     </html>

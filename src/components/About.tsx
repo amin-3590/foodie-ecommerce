@@ -1,9 +1,16 @@
+'use client'
+
 import Image from "next/image";
 import aboutImg from '../../public/images/about-img.png'
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 export default function About() {
+
+    const pathName = usePathname()
+
     return (
-        <section className="about_section layout_padding">
+        <section className={pathName === '/about' ? 'about_section layout_padding bg-white' : 'about_section layout_padding'}>
             <div className="container">
 
                 <div className="row">
@@ -13,7 +20,7 @@ export default function About() {
                         </div>
                     </div>
                     <div className="col-md-6">
-                        <div className="detail-box">
+                        <div className={pathName === '/about' ? "detail-box text-black" : 'detail-box'}>
                             <div className="heading_container">
                                 <h2>
                                     لورم ایپسوم متن
@@ -26,9 +33,9 @@ export default function About() {
                                 شصت و سه درصد گذشته، حال و آینده شناخت فراوان جامعه و متخصصان را می طلبد تا با نرم افزارها
                                 شناخت
                             </p>
-                            <a href="">
+                            <Link href='/about' className={pathName === '/about' ? "d-none" : ''}>
                                 مشاهده بیشتر
-                            </a>
+                            </Link>
                         </div>
                     </div>
                 </div>

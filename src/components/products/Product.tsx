@@ -1,7 +1,7 @@
 import { getBlurDataUrl, numberFormat } from "@/utils/Helper";
 import Image from "next/image";
 
-interface ProductType {
+export interface ProductType {
     id: number, name: string, price: number, primary_image: string,
     description: string, is_sale: boolean, sale_price: number, slug: string
 }

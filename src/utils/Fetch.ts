@@ -14,13 +14,14 @@ async function getFetch(url: string,) {
 }
 
 
-async function postFetch(url: string, body: object) {
+async function postFetch(url: string, body: object, headers = {}) {
     const res = await fetch(`${process.env.API_URL}${url}`, {
         cache: 'no-store',
         method: 'POST',
         headers: {
             "Content-Type": "application/json",
             'Accept': 'application/json',
+            ...headers
         },
         body: JSON.stringify(body)
     })

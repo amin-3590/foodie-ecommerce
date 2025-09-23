@@ -1321,3 +1321,8 @@ textarea::placeholder {
 .form-rtl {
     direction: rtl !important;
 }
+
+.login-bg {
+    background: linear-gradient(135deg, #b6babc 0%, #b2babb 100%);
+    background-size: cover;
+}

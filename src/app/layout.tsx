@@ -7,6 +7,7 @@ import Header from "@/components/layout/Header";
 import ToastContainer from '@/components/library/Toastify';
 import Footer from "@/components/layout/Footer";
 import Providers from "@/components/library/ProgressBarProvider";
+import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
   title: "foodie",
@@ -21,15 +22,17 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body>
-        <Providers>
-          <Header />
+        <AuthProvider>
+          <Providers>
+            <Header />
 
-          {children}
+            {children}
 
-          <Footer />
-          <BootstrapClient />
-          <ToastContainer />
-        </Providers>
+            <Footer />
+            <BootstrapClient />
+            <ToastContainer />
+          </Providers>
+        </AuthProvider>
 
       </body>
     </html>

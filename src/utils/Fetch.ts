@@ -1,9 +1,10 @@
-async function getFetch(url: string,) {
+async function getFetch(url: string, headers = {}) {
     const res = await fetch(`${process.env.API_URL}${url}`, {
         cache: 'no-store',
         headers: {
             "Content-Type": "application/json",
             'Accept': 'application/json',
+            ...headers
         }
     })
 

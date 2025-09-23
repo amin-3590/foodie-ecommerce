@@ -7,7 +7,7 @@ export default function Footer() {
     const pathName = usePathname()
     return (
         <>
-            {pathName.startsWith('/auth') ? (
+            {pathName.startsWith('/auth') || pathName.startsWith('/profile') ? (
                 ''
             ) : (
                 <footer className="footer_section">

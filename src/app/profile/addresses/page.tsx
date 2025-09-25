@@ -1,99 +1,39 @@
-export default function AddressesPage() {
+import CreateAddress from "@/components/profile/addresses/CreateAddress";
+import EditAddress from "@/components/profile/addresses/EditAddress";
+import { getFetch } from "@/utils/Fetch";
+import { cookies } from "next/headers";
+
+
+export interface AddressType {
+    id: number,
+    title: string,
+    address: string,
+    cellphone: string,
+    postal_code: string,
+    city_id: number;
+    province_id: number
+}
+
+
+export default async function AddressesPage() {
+
+    const token = (await cookies()).get('token')
+    const data = await getFetch('/profile/addresses', { 'Authorization': `Bearer ${token?.value}` })
+
+
     return (
         <>
-            <button className="btn btn-primary" type="button" data-bs-toggle="collapse"
-                data-bs-target="#collapseExample">
-                ایجاد آدرس جدید
-            </button>
-
-            <div className="collapse mt-3" id="collapseExample">
-                <div className="card card-body">
-                    <div className="row g-4">
-                        <div className="col col-md-6">
-                            <label className="form-label">عنوان</label>
-                            <input type="text" className="form-control" />
-                        </div>
-                        <div className="col col-md-6">
-                            <label className="form-label">شماره تماس</label>
-                            <input type="text" className="form-control" />
-                        </div>
-                        <div className="col col-md-6">
-                            <label className="form-label">کد پستی</label>
-                            <input type="text" className="form-control" />
-                        </div>
-                        <div className="col col-md-6">
-                            <label className="form-label">استان</label>
-                            <select className="form-select">
-                                <option selected>تهران</option>
-                                <option value="1">اصفهان</option>
-                                <option value="2">فارس</option>
-                                <option value="3">یزد</option>
-                            </select>
-                        </div>
-                        <div className="col col-md-6">
-                            <label className="form-label">شهر</label>
-                            <select className="form-select">
-                                <option selected>تهران</option>
-                                <option value="1">اصفهان</option>
-                                <option value="2">شیراز</option>
-                                <option value="3">یزد</option>
-                            </select>
-                        </div>
-                        <div className="col col-md-12">
-                            <label className="form-label">آدرس</label>
-                            <textarea rows={5} className="form-control"></textarea>
-                        </div>
-                    </div>
-                    <div>
-                        <button className="btn btn-primary mt-4">ایجاد</button>
-                    </div>
-                </div>
-            </div>
+            <CreateAddress provinces={data.provinces} cities={data.cities} />
             <hr />
 
-            <div className="card card-body">
-                <div className="row g-4">
-                    <div className="col col-md-6">
-                        <label className="form-label">عنوان</label>
-                        <input type="text" value="منزل" className="form-control" />
-                    </div>
-                    <div className="col col-md-6">
-                        <label className="form-label">شماره تماس</label>
-                        <input type="text" value="09111111111" className="form-control" />
-                    </div>
-                    <div className="col col-md-6">
-                        <label className="form-label">کد پستی</label>
-                        <input type="text" value="4586-2115" className="form-control" />
-                    </div>
-                    <div className="col col-md-6">
-                        <label className="form-label">استان</label>
-                        <select className="form-select">
-                            <option selected>تهران</option>
-                            <option value="1">اصفهان</option>
-                            <option value="2">فارس</option>
-                            <option value="3">یزد</option>
-                        </select>
-                    </div>
-                    <div className="col col-md-6">
-                        <label className="form-label">شهر</label>
-                        <select className="form-select">
-                            <option selected>تهران</option>
-                            <option value="1">اصفهان</option>
-                            <option value="2">شیراز</option>
-                            <option value="3">یزد</option>
-                        </select>
-                    </div>
-                    <div className="col col-md-12">
-                        <label className="form-label">آدرس</label>
-                        <textarea rows={5}
-                            className="form-control">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</textarea>
-                    </div>
+            {data.addresses.map((address: AddressType) => (
+                <div key={address.id}>
+                    <hr />
+                    <EditAddress address={address} provinces={data.provinces} cities={data.cities} />
                 </div>
-                <div className="d-flex justify-content-between mt-4">
-                    <button className="btn btn-primary">ویرایش</button>
-                    <button className="btn btn-dark">حذف</button>
-                </div>
-            </div>
+            ))}
+
+
         </>
     );
 }

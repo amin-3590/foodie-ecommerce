@@ -1,4 +1,5 @@
 'use client'
+import Logout from "@/components/auth/Logout";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -22,6 +23,8 @@ export default function ListGroupsLinks() {
             <Link href="/profile/transactions" className={pathName === '/profile/transactions' ? "list-group-item list-group-item-action active" : "list-group-item list-group-item-action"}>
                 تراکنش ها
             </Link>
+
+            <Logout />
         </div >
     );
 }

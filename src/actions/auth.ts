@@ -173,7 +173,7 @@ async function resendOtp() {
         }
     }
 
-    const data = await postFetch('/auth/resend-otp', { login_token:token.value })
+    const data = await postFetch('/auth/resend-otp', { login_token: token.value })
 
     if (data.status === 'success') {
 
@@ -197,4 +197,26 @@ async function resendOtp() {
     }
 }
 
-export { login, checkOtp, me, resendOtp }
+
+async function logout() {
+
+    const token = (await cookies()).get('token')
+
+    if (!token) {
+        return null;
+    }
+
+    const data = await postFetch('/auth/logout', {}, { 'Authorization': `Bearer ${token.value}` })
+
+    if (data.status === 'success') {
+
+        (await cookies()).delete('token')
+
+    } else {
+        return {
+            message: 'User Forbidden'
+        }
+    }
+}
+
+export { login, checkOtp, me, resendOtp, logout }

@@ -13,11 +13,13 @@ interface userContextType {
 interface CreateContextType {
     user: userContextType | null;
     loginContext: (user: userContextType) => void;
+    logoutContext: () => void;
 }
 
 const authContext = createContext<CreateContextType>({
     user: null,
-    loginContext: () => { }
+    loginContext: () => { },
+    logoutContext: () => { }
 })
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -41,8 +43,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         setUser(user)
     }
 
+    const logoutContext = () => {
+        setUser(null)
+    }
+
     return (
-        <authContext.Provider value={{ user, loginContext }}>
+        <authContext.Provider value={{ user, loginContext, logoutContext }}>
             {children}
         </authContext.Provider>
     )

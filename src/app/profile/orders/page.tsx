@@ -1,7 +1,9 @@
-import Paginate from "@/components/profile/orders/Paginate";
+import Loading from "@/components/Loading";
+import Paginate from "@/components/profile/Paginate";
 import Table from "@/components/profile/orders/Table";
 import { getFetch } from "@/utils/Fetch";
 import { cookies } from "next/headers";
+import { Suspense } from "react";
 
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ [key: string]: string | string[] | undefined }> }) {
 
@@ -17,25 +19,14 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
 
     return (
         <>
-            <div className="table-responsive">
-                <table className="table align-middle">
-                    <thead>
-                        <tr>
-                            <th>شماره سفارش</th>
-                            <th>آدرس</th>
-                            <th>وضعیت</th>
-                            <th>وضعیت پرداخت</th>
-                            <th>قیمت کل</th>
-                            <th>تاریخ</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <Table orders={data.orders} />
-                </table>
-            </div>
-            <nav className="d-flex justify-content-center mt-5">
-                <Paginate links={data.meta.links} />
-            </nav>
+            <Suspense fallback={<Loading />}>
+                <Table orders={data.orders} />
+                <nav className="d-flex justify-content-center mt-5">
+                    <Paginate links={data.meta.links} />
+                </nav>
+            </Suspense>
+
+
         </>
     );
 }

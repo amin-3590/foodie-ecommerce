@@ -8,6 +8,7 @@ import ToastContainer from '@/components/library/Toastify';
 import Footer from "@/components/layout/Footer";
 import Providers from "@/components/library/ProgressBarProvider";
 import { AuthProvider } from "@/context/AuthContext";
+import ProvidersCart from "@/redux/Provider";
 
 export const metadata: Metadata = {
   title: "foodie",
@@ -22,17 +23,19 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl">
       <body>
-        <AuthProvider>
-          <Providers>
-            <Header />
+        <ProvidersCart>
+          <AuthProvider>
+            <Providers>
+              <Header />
 
-            {children}
+              {children}
 
-            <Footer />
-            <BootstrapClient />
-            <ToastContainer />
-          </Providers>
-        </AuthProvider>
+              <Footer />
+              <BootstrapClient />
+              <ToastContainer />
+            </Providers>
+          </AuthProvider>
+        </ProvidersCart>
 
       </body>
     </html>

@@ -6,11 +6,14 @@ import heroImage from '../../../public/images/hero-bg.jpg'
 import { usePathname } from "next/navigation";
 import { useContext } from "react";
 import authContext from "@/context/AuthContext";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
 
 export default function Header() {
 
     const pathName = usePathname()
     const { user } = useContext(authContext)
+    const cart = useSelector((state: RootState) => state.shoppingCart.cart)
 
     return (
         <>
@@ -56,7 +59,7 @@ export default function Header() {
                                             <Link className="cart_link position-relative" href="/cart">
                                                 <i className="bi bi-cart-fill text-white fs-5"></i>
                                                 <span className="position-absolute top-0 translate-middle badge rounded-pill">
-                                                    0
+                                                    {cart.length}
                                                 </span>
                                             </Link>
                                             {user ? (

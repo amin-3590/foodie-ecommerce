@@ -1,7 +1,9 @@
+import AddToCart from "@/components/products/AddToCart";
 import Product, { ProductType } from "@/components/products/Product";
 import { getFetch } from "@/utils/Fetch";
 import { getBlurDataUrl, numberFormat, salePrecent } from "@/utils/Helper";
 import Image from "next/image";
+
 
 interface ImageType {
     id: number,
@@ -49,18 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                                         <p className="fw-bold">موجود در انبار : <span className="text-danger">{product.quantity}</span></p>
                                     </div>
 
-                                    <div className="mt-5 d-flex">
-                                        <button className="btn-add">افزودن به سبد خرید</button>
-                                        <div className="input-counter ms-4">
-                                            <span className="plus-btn">
-                                                +
-                                            </span>
-                                            <div className="input-number">1</div>
-                                            <span className="minus-btn">
-                                                -
-                                            </span>
-                                        </div>
-                                    </div>
+                                    <AddToCart product={product} />
 
                                 </div>
 

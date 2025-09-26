@@ -1,13 +1,24 @@
+'use client'
+import { addToCart, removeFromCart } from "@/redux/slice/CartSlice";
 import { getBlurDataUrl, numberFormat } from "@/utils/Helper";
 import Image from "next/image";
 import Link from "next/link";
+import { useDispatch } from "react-redux";
 
 export interface ProductType {
     id: number, name: string, price: number, primary_image: string,
-    description: string, is_sale: boolean, sale_price: number, slug: string
+    description: string, is_sale: boolean, sale_price: number, slug: string, quantity: number
 }
 
 export default function Product({ product }: { product: ProductType }) {
+
+    const dispatch = useDispatch()
+
+    const handleAddToCart = () => {
+        dispatch(removeFromCart(product.id))
+        dispatch(addToCart({ product, qty: 1 }))
+    }
+
     return (
         <div className="box">
             <div>
@@ -47,9 +58,9 @@ export default function Product({ product }: { product: ProductType }) {
                             <span className="text-warning">تومان</span>
                         </h6>
 
-                        <a href="">
+                        <button onClick={() => handleAddToCart()}>
                             <i className="bi bi-cart-fill text-white fs-5"></i>
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>

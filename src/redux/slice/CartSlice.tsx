@@ -1,6 +1,7 @@
 'use client'
 
 import { createSlice } from '@reduxjs/toolkit'
+import { RootState } from '../store'
 
 interface CartState {
     cart: {
@@ -43,3 +44,10 @@ export const cartSlice = createSlice({
 export const { addToCart, removeFromCart, incriment, decriment, clearCart } = cartSlice.actions
 
 export const cartReducer = cartSlice.reducer;
+
+
+export const totalAmountCart = ({ shoppingCart }: RootState) => {
+    return shoppingCart.cart.reduce((total, product) => {
+        return product.is_sale ? total + (product.sale_price * product.qty) : total + (product.price * product.qty)
+    }, 0)
+}

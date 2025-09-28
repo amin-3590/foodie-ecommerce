@@ -5,7 +5,7 @@ import { useActionState, useEffect } from "react";
 import { Bounce, toast } from "react-toastify";
 
 interface SetCouponType {
-    setCoupon: (coupon: { percent: number }) => void
+    setCoupon: (coupon: { code: string, percent: number }) => void
 }
 
 export default function Coupon({ setCoupon }: SetCouponType) {
@@ -13,7 +13,7 @@ export default function Coupon({ setCoupon }: SetCouponType) {
     const [couponState, CouponFormAction, pending] = useActionState(checkCoupon, { status: '', message: '' })
 
     useEffect(() => {
-        if (couponState.status === 'success' && couponState.percentage) {
+        if (couponState.status === 'success' && couponState.percentage && couponState.code) {
             toast.success(couponState.message, {
                 position: "top-right",
                 autoClose: 5000,
@@ -26,7 +26,7 @@ export default function Coupon({ setCoupon }: SetCouponType) {
                 transition: Bounce,
             })
 
-            setCoupon({ percent: couponState.percentage })
+            setCoupon({ code: couponState.code, percent: couponState.percentage })
 
         } else if (couponState.status === 'error') {
             toast.error(couponState.message, {

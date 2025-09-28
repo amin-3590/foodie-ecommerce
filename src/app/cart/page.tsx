@@ -2,6 +2,7 @@
 
 import Addresses from "@/components/cart/Addresses";
 import Coupon from "@/components/cart/Coupon";
+import Payment from "@/components/cart/Payment";
 import { clearCart, decriment, incriment, removeFromCart, totalAmountCart } from "@/redux/slice/CartSlice";
 import { RootState } from "@/redux/store";
 import { getBlurDataUrl, numberFormat, salePrecent } from "@/utils/Helper";
@@ -15,7 +16,8 @@ export default function CartPage() {
     const cart = useSelector((state: RootState) => state.shoppingCart.cart)
     const dispatch = useDispatch()
     const totalAmount = useSelector(totalAmountCart)
-    const [coupon, setCoupon] = useState({ percent: 0 })
+    const [addressId, setAddressId] = useState('')
+    const [coupon, setCoupon] = useState({ code: '', percent: 0 })
 
     return (
         <>
@@ -96,10 +98,10 @@ export default function CartPage() {
 
                                     <Coupon setCoupon={setCoupon} />
 
-                                    <Addresses />
+                                    <Addresses setAddressId={setAddressId} />
 
                                 </div>
-                                
+
                                 <div className="row justify-content-center mt-5">
                                     <div className="col-12 col-md-6">
                                         <div className="card">
@@ -127,7 +129,7 @@ export default function CartPage() {
                                                         </div>
                                                     </li>
                                                 </ul>
-                                                <button className="user_option btn-auth mt-4">پرداخت</button>
+                                                <Payment cart={cart} addressId={addressId} coupon={coupon.code} />
                                             </div>
                                         </div>
                                     </div>
